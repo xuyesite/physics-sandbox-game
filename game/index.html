@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELLFORGE — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">BELLFORGE</div>
+  <div class="tagline">a brass &amp; blueprint physics sandbox</div>
+  <div class="spacer"></div>
+  <label class="preset-label" for="preset">Machine</label>
+  <select id="preset">
+    <option value="carillon">Carillon Cascade</option>
+    <option value="trebuchet">Siege Trebuchet</option>
+    <option value="pinwheel">Pinwheel Mill</option>
+    <option value="empty">Empty Drafting Board</option>
+  </select>
+</header>
+
+<main class="stage">
+  <canvas id="board" width="960" height="640"></canvas>
+</main>
+
+<div id="hud" class="hud">Bodies 0 · FPS 60 · Gravity 1.00g · Time 1x · PAUSED</div>
+<div id="hint" class="hint">Brass Bearing — Dense brass ball. Rolls far, hits hard. Click to place. Q/E rotate, wheel resizes chimes.</div>
+
+<section class="toolbar" aria-label="Parts">
+  <div class="group">
+    <span class="group-label">Parts</span>
+    <button data-object="bearing" title="Brass Bearing — dense ball">● Bearing</button>
+    <button data-object="beam" title="Oak Beam — plank, drag to stretch">▬ Beam</button>
+    <button data-object="chime" title="Bronze Chime — rings a note">◎ Chime</button>
+    <button data-object="slab" title="Porcelain Slab — shatters over 380 impulse">▭ Slab</button>
+    <button data-object="bumper" title="Coil Bumper — static spring, kicks things away">◉ Bumper</button>
+    <button data-object="gear" title="Pinwheel Gear — motor wheel, R reverses">⚙ Gear</button>
+  </div>
+  <div class="group">
+    <span class="group-label">Tools</span>
+    <button data-tool="grab" title="Grab &amp; Fling (1)">✋ Grab <kbd>1</kbd></button>
+    <button data-tool="rivet" title="Rivet (2)">⬡ Rivet <kbd>2</kbd></button>
+    <button data-tool="wind" title="Wind Bellows (3)">≋ Wind <kbd>3</kbd></button>
+    <button data-tool="shock" title="Shockwave Mallet (4)">✹ Shock <kbd>4</kbd></button>
+    <button data-tool="erase" title="Eraser (5)">⌫ Erase <kbd>5</kbd></button>
+  </div>
+</section>
+
+<section class="controls" aria-label="Simulation controls">
+  <div class="group">
+    <button id="play">▶ Run (Space)</button>
+    <button id="step" title="Advance one fixed step while paused">Step .</button>
+    <button id="rewind" title="Restore the pre-run snapshot">⟲ Rewind (Z)</button>
+    <button id="clear" title="Clear the board">Clear</button>
+    <button id="mute">Sound: on (M)</button>
+  </div>
+  <div class="group">
+    <span class="group-label">Time</span>
+    <button data-timescale="0.25">0.25×</button>
+    <button data-timescale="0.5">0.5×</button>
+    <button data-timescale="1" class="active">1×</button>
+    <button data-timescale="2">2×</button>
+  </div>
+  <div class="group gravity">
+    <span class="group-label">Gravity</span>
+    <button data-gravity="1">Earth</button>
+    <button data-gravity="0.16">Moon</button>
+    <button data-gravity="0">Zero-G</button>
+    <button data-gravity="-1">Invert</button>
+    <input id="gravity" type="range" min="-2" max="2" step="0.05" value="1" aria-label="Gravity scale">
+    <span id="gravity-val">1.00g</span>
+  </div>
+</section>
+
+<footer class="keys">
+  <span>Space play/pause</span><span>. step</span><span>Z rewind</span><span>M mute</span>
+  <span>R reverse gear</span><span>Q/E rotate</span><span>1–5 tools</span><span>wheel resize/rotate</span>
+</footer>
+
+<script defer src="src/math.js"></script>
+<script defer src="src/materials.js"></script>
+<script defer src="src/physics.js"></script>
+<script defer src="src/audio.js"></script>
+<script defer src="src/vfx.js"></script>
+<script defer src="src/renderer.js"></script>
+<script defer src="src/presets.js"></script>
+<script defer src="src/tools.js"></script>
+<script defer src="src/main.js"></script>
+</body>
+</html>
